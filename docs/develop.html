@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+
+<html data-finish="orange" lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>开发 · Galacean Effects Viewer</title><meta content="在 Windows 资源管理器里按空格预览 Galacean Effects 场景 JSON 与 Web 导出 ZIP。" name="description"/><link href="assets/favicon-32x32.png" rel="icon"/><link href="family-main.css" rel="stylesheet"/><link href="family-pc.css" rel="stylesheet"/><link href="family.css" rel="stylesheet"/><link href="effects.css" rel="stylesheet"/><link rel="stylesheet" href="./preview-ux.css">
+</head><body class="development-page"><a class="skip-link" href="#content">跳到主要内容</a><div class="fixedHeaderContainer">
+<header class="site-header">
+<a aria-label="Galacean Effects Viewer" class="site-brand" href="./#top"><img alt="" src="assets/galacean-effects-official.png"/><span>Effects Viewer<small>for QuickLook</small></span></a>
+<nav aria-label="主导航" class="desktop-nav"><a class="active" data-en="Home" href="./#top">首页</a><a data-en="Why" href="./#why">缘起</a><a data-en="Features" href="./#features">功能</a><a data-en="Use" href="./#docs">使用</a><a data-en="Install" href="./#install">安装</a><a data-en="Develop" href="./develop.html">开发</a></nav>
+<div class="header-actions"><button aria-label="Switch to English" id="language" type="button">CN</button><a class="github-link" data-en="Runtime" href="https://github.com/galacean/effects-runtime">Runtime</a><a class="header-cta" data-en="Get plugin" href="./#download">获取插件</a><button aria-expanded="false" aria-label="展开导航" id="menu" type="button"><span></span><span></span></button></div>
+</header>
+</div>
+<div class="navPusher" id="content"><main><section class="development-intro"><div class="story-wrap"><span class="section-eyebrow" data-en="DEVELOPMENT">开发</span><h1>
+<span data-en="From source to preview">从源码到预览窗口</span>
+</h1><p>
+<span data-en="Prepare the source tree on Windows with the .NET SDK and .NET Framework 4.6.2 targeting pack. Run the commands at the project root.">需要 Windows、.NET SDK 和 .NET Framework 4.6.2 目标包。先准备项目源码，在项目根目录执行下列命令。</span>
+</p><a data-en="Back to download →" href="./index.html#download">返回下载页 →</a></div></section> <section class="developer-section" id="dev"><div class="story-wrap">
+<span class="section-eyebrow" data-en="OPEN SOURCE · BUILD YOUR OWN">开源 · 二次开发</span><div class="story-heading"><h2 data-en="A previewer you can make your own.">不止于使用，<br/>也欢迎继续改造。</h2><p data-en="Use Windows PowerShell at the project root with the .NET Framework 4.6.2 targeting pack and MSBuild installed.">安装 MSBuild 与 .NET Framework 4.6.2 目标包，在项目根目录使用 Windows PowerShell。</p></div>
+<div class="developer-workspace"><div class="source-map"><span class="code-label">QuickLook.Plugin.GalaceanEffectsViewer</span><div class="source-file"><b>Plugin.cs</b><span data-en="Implements IViewer with priority 20.">实现 IViewer，按优先级 20 参与 QuickLook 文件识别。</span></div><div class="source-file"><b>GalaceanSceneDetector.cs</b><span data-en="Checks top-level scene keys and searches ZIP entries.">检查场景 JSON 顶层字段，遍历 ZIP 定位场景。</span></div><div class="source-file"><b>GalaceanViewerPanel.xaml.cs</b><span data-en="Connects WPF and WebView2, serving assets through galacean.local.">连接 WPF、WebView2 与虚拟域名 galacean.local，提供本地资源。</span></div><div class="source-file"><b>Resources/Web/player.html</b><span data-en="Edit controls, shortcuts and translations. Charts live in perf-profiler.js.">修改播放控件、快捷键和双语文本。性能图表见 perf-profiler.js。</span></div></div><div class="build-terminal" id="package"><span class="code-label" data-en="CLONE → BUILD → PACKAGE">获取源码 → 构建 → 打包</span><pre><code>dotnet build -c Release
+
+powershell -ExecutionPolicy Bypass -File Scripts/build.ps1 -SkipVersion</code></pre><p data-en="Use -SkipVersion for local testing. Output package">本地测试保留 -SkipVersion，避免改动版本号。输出安装包</p><code>QuickLook.Plugin.GalaceanEffectsViewer.qlplugin</code></div></div><div class="developer-links"><a data-en="Effects runtime source ↗" href="https://github.com/galacean/effects-runtime">查看 Effects 运行时源码 ↗</a><span>GPL-3.0 · C# / WPF · WebView2 · Galacean Effects</span></div>
+<h2>
+<span data-en="02　Check the interface">02　验证界面</span>
+</h2><p>WebView2 · @galacean/effects 2.11.2 · 9 plugins</p><p>
+<span data-en="The first command regenerates bilingual panel screenshots. Use only the second to check existing screenshots and README references.">第一条命令重新生成两种语言的面板截图。仅检查现有图片和 README 引用时，运行第二条。</span>
+</p><pre>powershell -STA -ExecutionPolicy Bypass -File Scripts/capture-screenshots.ps1
+powershell -ExecutionPolicy Bypass -File Scripts/capture-screenshots.ps1 -Check</pre><h2>
+<span data-en="03　Test the host">03　验证真实宿主</span>
+</h2><p>
+<span data-en="Install the .qlplugin using Space, restart QuickLook and preview Samples/find-flower/flower.json and Samples/find-flower.zip. Check assets, F and L panels, PNG export and exclusion of ordinary JSON.">选中生成的 .qlplugin，按空格安装并重启 QuickLook。分别预览 Samples/find-flower/flower.json 和 Samples/find-flower.zip。确认资源加载、F 和 L 面板、保存 PNG，再检查普通 JSON 不被接管。</span>
+</p><pre>powershell -ExecutionPolicy Bypass -File Scripts/test-host.ps1</pre><a data-en="← Installation" href="./#install">← 返回安装说明</a></div></section>
+</main><footer class="page-footer"><div class="wrap"><div><strong data-en="Galacean Effects Viewer">Galacean Effects Viewer</strong><p data-en="An independent animation viewer for QuickLook on Windows.">独立开发的 Windows QuickLook 动效预览插件。</p></div><div><a data-en="Effects runtime" href="https://github.com/galacean/effects-runtime">Effects 运行时</a><a href="https://github.com/QL-Win/QuickLook" rel="noopener" target="_blank">QuickLook</a><a data-en="Effects editor" href="https://www.galacean.com/effects/">动效编辑器</a></div></div><div class="wrap footer-fine"><span>GPL-3.0 · Effects Viewer</span><span data-en="Independent project. Marks and samples belong to their respective owners.">本插件与上游项目无隶属关系，标识及样例归各自权利人所有。</span></div></footer></div><script src="develop.js"></script></body></html>

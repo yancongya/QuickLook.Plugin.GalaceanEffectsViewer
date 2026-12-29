@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+
+<html data-finish="orange" lang="zh-CN">
+<head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Galacean Effects Viewer · QuickLook</title><meta content="在 Windows 资源管理器里按空格预览 Galacean Effects 场景 JSON 与 Web 导出 ZIP。" name="description"/><link href="assets/favicon-32x32.png" rel="icon"/><link href="family-main.css" rel="stylesheet"/><link href="family-pc.css" rel="stylesheet"/><link href="family.css" rel="stylesheet"/><link href="effects.css" rel="stylesheet"/><script defer src="movie.js"></script><link rel="stylesheet" href="./preview-ux.css">
+</head>
+<body>
+<a class="skip-link" href="#content">跳到主要内容</a>
+<div class="fixedHeaderContainer">
+<header class="site-header">
+<a aria-label="Galacean Effects Viewer" class="site-brand" href="#top"><img alt="" src="assets/galacean-effects-official.png"/><span>Effects Viewer<small>for QuickLook</small></span></a>
+<nav aria-label="主导航" class="desktop-nav"><a class="active" data-en="Home" href="#top">首页</a><a data-en="Why" href="#why">缘起</a><a data-en="Features" href="#features">功能</a><a data-en="Use" href="#docs">使用</a><a data-en="Install" href="#install">安装</a><a data-en="Develop" href="./develop.html">开发</a></nav>
+<div class="header-actions"><button aria-label="Switch to English" id="language" type="button">CN</button><button aria-label="暂停页面动效" aria-pressed="false" id="motion" type="button">Ⅱ</button><a class="github-link" data-en="Runtime" href="https://github.com/galacean/effects-runtime">Runtime</a><a class="header-cta" data-en="Get plugin" href="#download">获取插件</a><button aria-expanded="false" aria-label="展开导航" id="menu" type="button"><span></span><span></span></button></div>
+</header>
+</div>
+<div class="navPusher" id="content"><main>
+<section class="intro-box" id="top">
+<div class="wrap">
+<div class="main-content">
+<h1 class="wordmark"><b>Galacean Effects</b><span>Viewer</span></h1>
+<p class="paragraph nowrapParagraph" data-en="&lt;strong&gt;Effects Viewer&lt;/strong&gt; brings Galacean scenes to QuickLook."><strong>Effects Viewer</strong> 让 QuickLook 直接播放 Galacean 动效。</p>
+<p class="paragraph" data-en="Select a scene JSON or Web export ZIP in File Explorer and press Space. Inspect frames, assets and render times without unpacking the ZIP.">在资源管理器选中场景 JSON 或 Web 导出的 ZIP，按下空格。无需手动解压，就能逐帧查看动效、检查资源和渲染耗时。</p>
+<div class="btn-bar"><a class="btn blue" href="#download"><img alt="" height="24" src="assets/download.png" width="24"/><span data-en="Get plugin">获取插件</span></a><a class="btn" href="#features"><img alt="" height="24" src="assets/browser.png" width="24"/><span data-en="Explore features">查看功能</span></a><a class="btn" href="#related"><img alt="" height="24" src="assets/manager-logo.svg" width="24"/><span data-en="All plugins">系列插件</span></a></div>
+<span class="tip">Windows 10 / 11 · QuickLook 4.x · WebView2 Runtime</span>
+<div class="hero-quicklinks"><a href="https://quicklookapp.vercel.app/" rel="noopener" target="_blank"><img alt="" src="assets/quicklook-icon.png"/><span data-en="QuickLook website ↗">QuickLook 官网 ↗</span></a><span aria-label="QuickLook 是什么" class="ql-info" tabindex="0"><svg aria-hidden="true" viewbox="0 0 16 16"><circle cx="8" cy="8" r="6.6"></circle><path d="M8 7.3v3.9M8 4.7v.9"></path></svg><span class="ql-info-tip" role="tooltip"><b data-en="Select a file, press Space, see it.">选中文件、按空格，直接看内容。</b><span data-en="QuickLook is an open-source Windows preview tool. Plugins add support for formats such as Galacean Effects.">QuickLook 是开源的 Windows 文件预览工具。装上插件，还能预览 Galacean 动效。</span><a data-en="What QuickLook does →" href="#quicklook">QuickLook 是做什么的 →</a></span></span><a data-en="QuickLook repository ↗" href="https://github.com/QL-Win/QuickLook" rel="noopener" target="_blank">QuickLook 仓库 ↗</a><a data-en="QuickLook plugins ↗" href="https://github.com/QL-Win/QuickLook/wiki/Available-Plugins" rel="noopener" target="_blank">QuickLook 插件目录 ↗</a><a href="https://www.galacean.com/effects/"><img alt="" src="assets/galacean-effects-official.png"/><span data-en="Effects editor ↗">动效编辑器 ↗</span></a></div>
+</div>
+<iframe class="original-hero" src="hero.html" title="Galacean Effects · Space"></iframe>
+</div>
+</section>
+<section class="pain" id="why"><div class="wrap"><div class="why-layout"><div class="why-copy"><span class="kicker"><i aria-hidden="true"></i><span data-en="Why Effects Viewer" data-zh="为什么做 Effects Viewer">为什么做 Effects Viewer</span></span><h2 data-en="A scene arrives.&lt;br&gt;How do you preview it?" data-zh="看一眼 Galacean Effects，原本没那么顺手">收到一包动效，<br/>怎么先看一眼？</h2><p class="lead" data-en="Galacean Effects stores compositions, timing and asset paths in JSON. Its runtime loads images and binary data to draw each frame.&lt;br&gt;&lt;br&gt;When a teammate sends several versions, filenames alone won’t tell you when the petals appear.">Galacean Effects 用来制作和播放动效。编辑器把合成、时间和素材引用写入 JSON，播放器再加载图片和二进制资源，逐帧绘制画面。<br/><br/>同事发来几版动效，要看哪一版改了花瓣出现的时间，光看文件列表很难判断。</p></div><div class="pain-list" id="compare"><div class="pain-row"><i class="method-icon">{ }</i><div class="pain-left"><b data-en="Published JSON" data-zh="装 AE 插件">编辑器发布的 JSON</b><span data-en="Keep images and bins folders beside the scene JSON.">场景文件要和 images、bins 等资源目录放在一起。</span></div><a data-en="Files →" data-files="true" data-zh="安装指南 ↗" href="#docs">文件准备 →</a></div><div class="pain-row"><i class="method-icon">ZIP</i><div class="pain-left"><b data-en="Web export ZIP" data-zh="上传线上预览">Web 导出的 ZIP</b><span data-en="Read the scene and assets directly from the archive.">直接读取包内的场景和素材，省去逐个解压。</span></div><a data-en="Structure →" data-files="true" data-zh="在线预览 ↗" href="#docs">查看结构 →</a></div><div class="pain-row"><i class="method-icon">▷</i><div class="pain-left"><b data-en="Compare versions" data-zh="装本地播放器">核对不同版本</b><span data-en="Slow down or step through transitions in the preview.">在同一个预览窗口慢放、逐帧检查转场。</span></div><a data-en="Playback →" data-zh="Galacean EffectsViewer ↗" href="#preview">播放控制 →</a></div><div class="pain-row"><i class="method-icon">▥</i><div class="pain-left"><b data-en="Report an issue" data-zh="在 Eagle 装插件">反馈给开发者</b><span data-en="Locate the element and share the frame and timings.">找到对应元素，把画面和耗时摘要一起发给同事。</span></div><a data-en="Timings →" data-zh="Eagle 插件 ↗" href="#performance">检查耗时 →</a></div></div></div><div class="pain-turn"><div class="why-statement"><span data-en="QuickLook + Effects Viewer">QuickLook + Effects Viewer</span>
+<svg aria-labelledby="flow-title" class="workflow-graphic" data-paused="true" role="img" viewbox="0 0 354 152"><title data-en="Select a scene and press Space" id="flow-title">选择场景，按空格播放</title>
+<defs><lineargradient id="flow-orb" x2="1" y2="1"><stop stop-color="#cce9ff"></stop><stop offset=".55" stop-color="#458de9"></stop><stop offset="1" stop-color="#dd3f17"></stop></lineargradient></defs>
+<g class="flow-file"><rect class="flow-selection" fill="#dd3f17" fill-opacity=".06" height="89" rx="7" stroke="#dd3f17" width="77" x="9" y="28"></rect><path d="M31 38h25l15 15v54H25V44q0-6 6-6" fill="white" stroke="#cbd8e8"></path><path d="M56 38v15h15" fill="#ffece3" stroke="#cbd8e8"></path><image height="26" href="assets/galacean-effects-official.png" width="26" x="35" y="61"/><path d="M35 96h26" stroke="#cbd8e8" stroke-width="2"></path></g>
+<path d="M99 72h57m-6-5 7 5-7 5" fill="none" stroke="#b1c4df" stroke-width="1.5"></path>
+<g class="flow-space"><rect fill="white" height="26" rx="5" stroke="#cbd8e8" width="62" x="99" y="109"></rect><path d="M106 129h48" stroke="#e1e8f2"></path><text data-en="Space" fill="#dd3f17" font-size="11" text-anchor="middle" x="130" y="126">空格</text></g>
+<g class="flow-preview"><rect fill="#fff9f5" height="101" rx="7" stroke="#cbd8e8" width="159" x="178" y="23"></rect><path d="M179 43h157" stroke="#dfe7f1"></path><circle cx="190" cy="33" fill="#dd3f17" r="2"></circle><text fill="#8b99ab" font-size="8" x="199" y="36">flower.zip</text><g class="flow-orbit"><ellipse cx="258" cy="80" fill="none" rx="47" ry="15" stroke="#7ba8e7"></ellipse><circle cx="258" cy="80" fill="url(#flow-orb)" r="24"></circle><circle cx="299" cy="72" fill="#87b8ef" r="4"></circle></g><path d="M192 113h128" stroke="#dce6f3"></path><path class="flow-progress" d="M192 113h87" stroke="#dd3f17" stroke-width="2"></path></g>
+<path class="flow-cursor" d="m51 101 2 22 6-6 6 11 5-3-6-10 8-1z" fill="white" stroke="#dd3f17" stroke-width="1.3"></path>
+</svg><small data-en="Select a file → Press Space → Preview">选择文件 → 按空格 → 预览动画</small></div><div class="pain-turn-text"><p data-en="A JSON editor shows parameters. An archive shows files. Checking the animation usually means switching to another tool.">打开 JSON 看到的是参数，打开 ZIP 看到的是文件列表。看动效还得切回编辑器或另外打开播放器。</p><p class="pain-so" data-en="With &lt;strong&gt;Galacean Effects Viewer&lt;/strong&gt;, press Space to check the animation and press it again to return to the folder.">于是做了 <strong>Galacean Effects Viewer</strong>。选中交付文件，按一下空格就能检查动画，再按一次回到文件夹。</p><p class="pain-pre" data-en="For desktop QuickLook 4.x on Windows with WebView2 Runtime.">适用于 Windows 桌面版 QuickLook 4.x，需要 WebView2 Runtime。</p></div></div></div></section>
+<section aria-label="功能" class="main" id="features">
+<div class="chapter" id="preview">
+<span class="feature-label" data-en="FEATURE">功能</span>
+<div class="wrap">
+<div class="detail"><img alt="01" class="num" src="assets/number_1.png"/><h2 class="title" data-en="Find the right frame">停在想看的那一帧</h2><p class="text" data-en="Scrub to a moment, then step back or forward one frame at a time. Slow transitions down to 0.5×.">拖动时间轴找到大致位置，再逐帧前进或后退。想看清转场，可以切到 0.5× 慢放。</p><div class="btn-bar"><a class="btn" href="#install"><img alt="" src="assets/more-b.png"/><span data-en="Installation">了解如何安装</span></a></div></div>
+<figure class="scene" data-example="0">
+<div class="frame-demo">
+<div class="screen">
+<video muted="" playsinline="" poster="assets/real-playback.zh.png" preload="metadata" data-movie="assets/flower.mp4">
+</video>
+</div>
+<div class="controls">
+<button aria-label="Play / Pause">▶</button>
+<button aria-label="Previous frame">❮</button>
+<button aria-label="Next frame">❯</button>
+<input aria-label="Frame" max="239" min="0" type="range" value="24"/>
+<button aria-label="Speed">1×</button>
+</div>
+</div>
+<figcaption>
+<span data-en="Scrub or step through frames">拖动时间轴或逐帧查看</span>
+
+
+<span class="scene-actions"><button class="pause">Ⅱ</button><button aria-label="Replay" class="replay">↻</button></span></figcaption>
+</figure>
+</div><img alt="" class="arrow" src="assets/arrow.png"/>
+</div>
+<div class="chapter" id="canvas">
+<div class="wrap reverse">
+<div class="detail reverse"><img alt="02" class="num" src="assets/number_2.png"/><h2 class="title" data-en="Check transparent edges">换个底色，检查边缘</h2><p class="text" data-en="Choose a checkerboard, black, white or custom background. Zoom with Ctrl and the wheel. Double-click to reset.">切换棋盘格、黑白或自定义背景。按住 Ctrl 滚动鼠标放大细节，双击还原。</p><div class="btn-bar reverse"><a class="btn" href="#docs"><img alt="" src="assets/more-b.png"/><span data-en="Shortcuts">查看快捷操作</span></a></div></div>
+<figure class="scene" data-example="1">
+<div class="widget">
+<div id="canvasView">
+<img alt="find-flower · 4s" loading="lazy" src="assets/flower-4.png"/>
+</div>
+<div class="tools swatches">
+<button aria-label="grid" data-bg="grid">
+</button>
+<button aria-label="white" data-bg="white">
+</button>
+<button aria-label="black" data-bg="black">
+</button>
+<button aria-label="#ffd6bf" data-bg="#ffd6bf">
+</button>
+<input aria-label="Zoom" max="200" min="50" type="range" value="100"/>
+<output>100%</output>
+</div>
+</div>
+<figcaption>
+<span data-en="Change the background and zoom">切换底色，拖动滑块缩放</span>
+
+
+<span class="scene-actions"><button class="pause">Ⅱ</button><button aria-label="Replay" class="replay">↻</button></span></figcaption>
+</figure>
+</div><img alt="" class="arrow reverse" src="assets/arrow.png"/>
+</div>
+<div class="chapter" id="structure-demo">
+<div class="wrap">
+<div class="detail"><img alt="03" class="num" src="assets/number_3.png"/><h2 class="title" data-en="Explore scene assets">查一查场景里的资源</h2><p class="text" data-en="Press F to search compositions, images or components. Double-click a row for its JSON.">按 F 打开文件结构，搜索合成、图片或组件。双击条目，直接查看 JSON 详情。</p><div class="btn-bar"><a class="btn" href="#demo"><img alt="" src="assets/more-b.png"/><span data-en="Panel tour">查看实际面板</span></a></div></div>
+<figure class="scene" data-example="2">
+<div class="widget">
+<div class="tools">
+<b>flower.json</b>
+<input aria-label="Filter" placeholder="Filter…" type="search"/>
+</div>
+<div class="inspect">
+<div class="rows">
+</div>
+<pre>
+</pre>
+</div>
+</div>
+<figcaption>
+<span data-en="Search and inspect sample items">搜索样例元素，点击查看字段</span>
+
+
+<span class="scene-actions"><button class="pause">Ⅱ</button><button aria-label="Replay" class="replay">↻</button></span></figcaption>
+</figure>
+</div><img alt="" class="arrow" src="assets/arrow.png"/>
+</div>
+<div class="chapter" id="performance">
+<div class="wrap reverse">
+<div class="detail reverse"><img alt="04" class="num" src="assets/number_4.png"/><h2 class="title" data-en="Find the slowest frame">哪一帧耗时最长？</h2><p class="text" data-en="Press L for frame rate, render time and frame intervals. Hover over a bar to inspect a frame and copy the summary to share.">按 L 查看帧率、渲染耗时与帧间隔。悬停在柱状图上查看单帧耗时，复制统计摘要发给开发者。</p><div class="btn-bar reverse"><a class="btn" href="#demo"><img alt="" src="assets/more-b.png"/><span data-en="Performance panel">查看性能面板</span></a></div></div>
+<figure class="scene" data-example="3">
+<div class="widget">
+<div class="tools">
+<span data-en="Render time · sample">渲染耗时 · 样例采样</span>
+<output>
+</output>
+</div>
+<div aria-label="μs" class="bars" role="group">
+</div>
+<div class="tools">
+<input aria-label="Sample" min="0" type="range" value="0"/>
+<button class="peak">
+<span data-en="Show peak">定位峰值</span>
+</button>
+</div>
+</div>
+<figcaption>
+<span data-en="Explore samples captured in Edge">拖动查看 Edge 样例采样值</span>
+
+
+<span class="scene-actions"><button class="pause">Ⅱ</button><button aria-label="Replay" class="replay">↻</button></span></figcaption>
+</figure>
+</div><img alt="" class="arrow reverse" src="assets/arrow.png"/>
+</div>
+<div class="chapter" id="export">
+<div class="wrap">
+<div class="detail"><img alt="05" class="num" src="assets/number_5.png"/><h2 class="title" data-en="Share a frame">把这一帧发给同事</h2><p class="text" data-en="Save a PNG or press Ctrl + C to copy the current frame. Both actions write a PNG next to the source.">点击保存按钮导出 PNG，或按 Ctrl + C 复制当前帧。两种操作都会在源文件旁生成 PNG。</p><div class="btn-bar"><a class="btn" href="#download"><img alt="" src="assets/more-b.png"/><span data-en="Get plugin">获取插件</span></a></div></div>
+<figure class="scene" data-example="4">
+<div class="widget">
+<div class="frames">
+<button aria-label="1s">
+<img alt="find-flower · 1s" loading="lazy" src="assets/flower-1.png"/>
+<br/>1 s</button>
+<button aria-label="4s">
+<img alt="find-flower · 4s" loading="lazy" src="assets/flower-4.png"/>
+<br/>4 s</button>
+<button aria-label="8s">
+<img alt="find-flower · 8s" loading="lazy" src="assets/flower-8.png"/>
+<br/>8 s</button>
+</div>
+<div class="tools">
+<output>
+</output>
+<a download="" href="assets/flower-1.png">
+<span data-en="Save sample PNG ↓">下载示例帧 ↓</span>
+</a>
+</div>
+</div>
+<figcaption>
+<span data-en="Pick and save a transparent PNG">选中一帧，保存透明 PNG</span>
+
+
+<span class="scene-actions"><button class="pause">Ⅱ</button><button aria-label="Replay" class="replay">↻</button></span></figcaption>
+</figure>
+</div>
+</div>
+</section>
+<section class="product-demo" id="demo"><div class="story-wrap"><div class="demo-copy"><span class="section-eyebrow" data-en="IN ACTION">实际操作演示</span><h2 data-en="Explore the player">看看插件如何工作</h2><p data-en="Follow four real panel captures from playback to assets and timing. Select an image to enlarge.">从播放到查看资源与渲染耗时，跟着四张真实面板截图走一遍。点击图片可放大。</p><span class="demo-note" data-en="Windows · WebView2 panel captures">Windows · WebView2 面板实拍</span><button class="demo-play" id="tourToggle">▶ 自动讲解</button></div><div class="demo-media">
+
+<div class="docs-tabs" role="tablist">
+<button aria-controls="playback" aria-selected="true" data-en="Playback" role="tab">播放</button>
+<button aria-controls="structure" aria-selected="false" data-en="Structure" role="tab">结构</button>
+<button aria-controls="info" aria-selected="false" data-en="Performance" role="tab">性能</button>
+<button aria-controls="options" aria-selected="false" data-en="Options" role="tab">选项</button>
+</div>
+<div id="playback" role="tabpanel">
+<img alt="Galacean Effects Viewer · playback" data-shot="playback" height="1400" loading="lazy" src="assets/real-playback.zh.png" width="2000"/>
+</div>
+<div hidden="" id="structure" role="tabpanel">
+<img alt="Galacean Effects Viewer · structure" data-shot="structure" height="1400" loading="lazy" src="assets/real-structure.zh.png" width="2000"/>
+</div>
+<div hidden="" id="info" role="tabpanel">
+<img alt="Galacean Effects Viewer · info" data-shot="info" height="1400" loading="lazy" src="assets/real-info.zh.png" width="2000"/>
+</div>
+<div hidden="" id="options" role="tabpanel">
+<img alt="Galacean Effects Viewer · options" data-shot="options" height="1400" loading="lazy" src="assets/real-options.zh.png" width="2000"/>
+</div>
+<div class="tour demo-caption"><output></output></div></div></div></section>
+<section class="documentation" id="docs"><div class="story-wrap"><div class="docs-copy"><span class="section-eyebrow" data-en="DOCUMENTATION">使用文档</span><h2 data-en="From installation to everyday use.">从安装到使用，<br/>随时查阅。</h2><p data-en="Find installation steps, preview shortcuts, and development notes without leaving the page.">安装方式、预览快捷操作与开发说明，按需要随时查找。</p><a class="docs-source" data-en="Developer guide →" href="develop.html">查看开发指南 →</a>
+<svg aria-labelledby="docs-illustration-title" class="story-motion docs-illustration" data-paused="true" role="img" viewbox="0 0 354 170"><title data-en="Find installation, controls, and development guidance in the documentation" id="docs-illustration-title">在文档中查找安装、快捷操作与开发说明</title><rect fill="#f7faff" height="143" rx="12" stroke="#d7e3f2" width="332" x="10" y="14"></rect><rect fill="#fff" height="109" rx="7" stroke="#dce5f1" width="298" x="28" y="31"></rect><path d="M28 55h298" stroke="#e6edf7"></path><circle cx="41" cy="43" fill="#dd3f17" r="3"></circle><circle cx="52" cy="43" fill="#b8cce8" r="3"></circle><path d="M42 72h67M42 85h53M42 98h60M42 111h48" stroke="#c9d9ed" stroke-linecap="round" stroke-width="5"></path><rect class="docs-spotlight" fill="#dd3f17" fill-opacity=".1" height="20" rx="4" stroke="#dd3f17" width="83" x="35" y="62"></rect><g class="docs-page"><rect fill="#dd3f17" fill-opacity=".75" height="8" rx="4" width="161" x="139" y="70"></rect><rect fill="#cbd9eb" height="5" rx="3" width="151" x="139" y="88"></rect><rect fill="#dfe7f2" height="5" rx="3" width="136" x="139" y="101"></rect><rect fill="#dfe7f2" height="5" rx="3" width="109" x="139" y="114"></rect></g><path class="docs-pointer" d="m109 116 3 21 5-6 7 10 5-3-7-10 8-1z" fill="#fff" stroke="#dd3f17" stroke-width="1.5"></path></svg><small class="illustration-caption" data-en="Choose a topic → find the answer">选择主题 → 查到答案</small></div>
+<div class="docs-panel">
+<div class="docs-tabs" role="tablist">
+<button aria-controls="start" role="tab">
+<span data-en="Start">安装使用</span>
+</button>
+<button aria-controls="files" aria-selected="true" data-en="Files" role="tab">文件准备</button>
+<button aria-controls="keys" aria-selected="false" data-en="Keys" role="tab">快捷键</button>
+<button aria-controls="build" aria-selected="false" data-en="Build" role="tab">开发</button>
+</div>
+<div class="docs-body" id="start" role="tabpanel">
+<h3>
+<span data-en="Your first preview">第一次预览</span>
+</h3>
+<ol>
+<li>
+<span data-en="Install and start QuickLook, install the plugin, then restart QuickLook.">安装并启动 QuickLook，再安装插件并重启主程序。</span>
+</li>
+<li>
+<span data-en="Select Samples/find-flower.zip and press Space.">选中 Samples/find-flower.zip，按空格播放。</span>
+</li>
+<li>
+<span data-en="Use F for elements and L for timings. Press Space again to close.">按 F 查看元素，按 L 检查耗时，再按空格关闭预览。</span>
+</li>
+</ol>
+<a href="#install">
+<span data-en="Installation steps ↓">查看安装步骤 ↓</span>
+</a>
+</div>
+<div class="docs-body" id="files" role="tabpanel">
+<span data-en="Keep relative paths to images, bins and media intact. Restore missing resources before retrying.">保留场景 JSON 与 images、bins、media 等资源的相对路径。加载失败时，补齐缺失资源并重试。</span>
+<p>
+<span data-en="The detector checks for top-level playerVersion and compositions keys. Preserve adjacent asset folders and the original ZIP layout.">检测器查找顶层 playerVersion 和 compositions 字段。场景 JSON 缺少资源时，检查同级目录。ZIP 请保留编辑器导出的目录结构。</span>
+</p>
+<div class="tree">
+<div class="chooser">
+<button aria-pressed="true">JSON</button>
+<button aria-pressed="false">ZIP</button>
+</div>
+<pre>
+</pre>
+<p>
+</p>
+</div></div>
+<div class="docs-body" hidden="" id="keys" role="tabpanel">
+<p>Space　<span data-en="Toggle preview">打开或关闭预览</span>
+<br/>F　<span data-en="Structure">文件结构</span>
+<br/>L　<span data-en="Performance">信息与性能</span>
+<br/>Ctrl + C　<span data-en="Copy frame">复制当前帧</span>
+<br/>Ctrl + <span data-en="Wheel　Zoom">滚轮　缩放画布</span>
+<br/>
+<span data-en="Drag to pan when zoomed, double-click to reset">放大后拖动平移，双击还原</span>
+</p>
+</div>
+<div class="docs-body" hidden="" id="build" role="tabpanel">
+<pre>Plugin.cs
+ ├─ GalaceanSceneDetector.cs
+ └─ GalaceanViewerPanel.xaml.cs
+     └─ Resources/Web/player.html
+         └─ @galacean/effects 2.11.2</pre><p>
+<span data-en="Plugin.cs is the entry point. GalaceanSceneDetector.cs checks the file contents. The WPF panel hosts Resources/Web/player.html in WebView2.">Plugin.cs 负责预览入口，GalaceanSceneDetector.cs 识别内容。WPF 面板通过 WebView2 加载 Resources/Web/player.html。</span>
+</p>
+<a href="develop.html">
+<span data-en="Build and packaging guide →">查看构建与打包说明 →</span>
+</a>
+</div>
+</div></div></section> <section class="ql-what" id="quicklook"><div class="wrap">
+<div class="ql-what-head"><span class="ql-what-badge"><img alt="" height="18" src="assets/quicklook-icon.png" width="18"/>QuickLook</span><h2 data-en="What QuickLook does">QuickLook 是做什么的</h2><span class="ql-what-tag" data-en="Free · open source · Windows">免费 · 开源 · Windows</span></div>
+<p class="ql-what-lead" data-en="QuickLook brings the macOS press-Space preview to Windows: select a file in File Explorer, tap Space, and read what is inside without launching any app. Tap Space again to close it.">QuickLook 把 macOS 的「按空格预览」带到了 Windows：在资源管理器里选中文件、按一下空格，不用打开任何软件就能看到里面的内容；再按一下空格就关闭。</p>
+<ul class="ql-what-cells">
+<li><b data-en="Space to preview">空格即预览</b><span data-en="Open and close with Space, arrow keys jump to the next file, no waiting for an app to start.">按空格开关，方向键切换上一个/下一个文件，不用等软件启动。</span></li>
+<li><b data-en="Built-in previews">常见文件直接看</b><span data-en="Images, PDF, text and code, video, audio and archives work out of the box.">图片、PDF、文本与代码、视频、音频、压缩包等常见格式开箱即用。</span></li>
+<li><b data-en="Plugins add formats">插件继续扩展格式</b><span data-en="Plugins extend file support. Effects Viewer handles scene JSON and ZIP packages.">安装插件扩展支持的格式。Effects Viewer 识别场景 JSON 和包含场景的 ZIP。</span></li>
+</ul>
+<div class="ql-what-links"><a data-en="QuickLook website ↗" href="https://quicklookapp.vercel.app/" rel="noopener" target="_blank">QuickLook 官网 ↗</a><a data-en="Source repository ↗" href="https://github.com/QL-Win/QuickLook" rel="noopener" target="_blank">源码仓库 ↗</a><a data-en="Download the app ↗" href="https://github.com/QL-Win/QuickLook/releases" rel="noopener" target="_blank">下载主程序 ↗</a><a data-en="All plugin formats ↗" href="https://github.com/QL-Win/QuickLook/wiki/Available-Plugins" rel="noopener" target="_blank">插件可扩展格式一览 ↗</a></div><div class="family" id="related">
+<a href="https://yancongya.github.io/QuickLook.Plugin.SvgaViewer/">
+<img alt="" loading="lazy" src="assets/svga-logo.png"/>
+<b>SvgaViewer ↗</b>
+<span data-en="SVGA 1.x / 2.x animation">SVGA 1.x / 2.x 动画</span>
+</a>
+<a href="https://yancongya.github.io/QuickLook.Plugin.PagViewer/">
+<img alt="" loading="lazy" src="assets/pag-logo.png"/>
+<b>PagViewer ↗</b>
+<span data-en="PAG animation preview">PAG 动效预览</span>
+</a>
+<a href="https://yancongya.github.io/QuickLook.Plugin.AlphaVideoViewer/">
+<img alt="" loading="lazy" src="assets/alpha-logo-final.png"/>
+<b>AlphaVideoViewer ↗</b>
+<span data-en="Alpha video compositing">透明视频与遮罩合成</span>
+</a>
+<a href="https://yancongya.github.io/QuickLook.Plugin.PluginManager/">
+<img alt="" loading="lazy" src="assets/manager-logo.svg"/>
+<b>PluginManager ↗</b>
+<span data-en="Install and manage plugins">插件安装、更新与管理</span>
+</a>
+</div>
+</div></section>
+<section class="installation" id="install"><div class="wrap"><div class="install-copy">
+<span class="section-eyebrow" data-en="INSTALLATION">安装与开始使用</span><h2 data-en="Install QuickLook,&lt;br&gt;then add the plugin.">先装 QuickLook 本体，<br/>再装预览插件。</h2><p class="install-lead" data-en="QuickLook responds to Space. The plugin recognizes and plays scenes. Start QuickLook before opening the package.">QuickLook 负责响应空格键，插件负责识别和播放场景。先启动主程序，再打开安装包。</p>
+<svg aria-labelledby="install-illustration-title" class="story-motion install-illustration" data-paused="true" role="img" viewbox="0 0 354 172"><title data-en="Install QuickLook first, then add the Effects Viewer plugin" id="install-illustration-title">先安装 QuickLook，再安装 Effects Viewer 插件</title><defs><lineargradient id="install-blue" x2="1" y2="1"><stop stop-color="#8cbbfa"></stop><stop offset="1" stop-color="#dd3f17"></stop></lineargradient></defs><rect fill="#fff" height="118" rx="10" stroke="#cfdded" width="160" x="8" y="16"></rect><path d="M8 37h160" stroke="#e3ebf5"></path><circle cx="21" cy="27" fill="#dd3f17" r="3"></circle><text fill="#637d9d" font-size="9" x="27" y="29">QuickLook</text><rect fill="#f2f7ff" height="60" rx="5" width="120" x="28" y="55"></rect><circle cx="88" cy="84" fill="url(#install-blue)" r="22"></circle><path d="m78 84 8 8 15-18" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path class="install-flow" d="M178 84h35m-8-7 9 7-9 7" fill="none" stroke="#dd3f17" stroke-width="2"></path><g class="install-plugin"><rect fill="#fff" height="113" rx="10" stroke="#a8c5ea" width="96" x="226" y="30"></rect><path d="M292 30v25h30" fill="#eaf2ff" stroke="#a8c5ea"></path><image height="36" href="assets/galacean-effects-official.png" width="36" x="256" y="64"/><rect fill="#dd3f17" height="18" rx="4" width="52" x="248" y="113"></rect><text fill="#fff" font-size="9" text-anchor="middle" x="274" y="125">.qlplugin</text></g></svg><small class="illustration-caption" data-en="QuickLook app → Effects Viewer plugin">QuickLook 本体 → Effects Viewer 插件</small>
+<div class="wizard"><button class="back">←</button><output></output><button class="next"><span>下一步 →</span></button></div></div><ol class="install-steps">
+<li><span class="step-number">1</span><div><h3 data-en="Install QuickLook">安装 QuickLook 本体</h3><p data-en="Download QuickLook for Windows and keep it running in the system tray.">下载 Windows 版 QuickLook，安装并启动，确认它正在系统托盘运行。</p><a data-en="Download QuickLook ↗" href="https://github.com/QL-Win/QuickLook/releases" rel="noopener" target="_blank">下载 QuickLook 本体 ↗</a></div></li>
+<li><span class="step-number">2</span><div><h3 data-en="Build Effects Viewer">构建 Effects Viewer 安装包</h3><p data-en="This is a local build. Build the .qlplugin from source. The scene ZIP is a preview sample.">当前为本地开发版。用源码构建 .qlplugin 安装包，动效 ZIP 是预览素材。</p><a data-en="Build instructions →" href="develop.html#package">查看构建说明 →</a></div></li>
+<li><span class="step-number">3</span><div><h3 data-en="Press Space to install">选中安装包，按空格安装</h3><p data-en="With QuickLook running, select the .qlplugin file, press Space, and confirm Install in its window.">保持 QuickLook 运行，在资源管理器中选中 .qlplugin，按空格，在弹出的窗口中点击安装。</p><span class="install-key"><kbd>Space</kbd><span data-en=" → Install"> → 安装</span></span></div></li>
+<li><span class="step-number">4</span><div><h3 data-en="Restart and preview">重启 QuickLook，开始预览</h3><p data-en="Restart QuickLook, select find-flower.zip or flower.json and press Space.">重启 QuickLook，选中 find-flower.zip 或 flower.json，按空格播放。</p><a data-en="Explore the preview workflow ↑" href="#preview">回看预览方式 ↑</a></div></li>
+</ol><div class="requirements-strip"><b data-en="Before you start">运行环境</b><span>Windows 10 / 11</span><span>QuickLook 4.x</span><a href="https://developer.microsoft.com/microsoft-edge/webview2/" rel="noopener" target="_blank">WebView2 Runtime ↗</a></div>
+</div></section>
+<section class="download" id="download">
+<div class="wrap">
+<div aria-label="Galacean Effects Viewer" class="package-art"><div class="package-art-inner"><div class="package">
+<img alt="" loading="lazy" src="assets/galacean-package.png"/>
+<img alt="" height="40" src="assets/galacean-effects-official.png" width="40"/>
+</div></div></div>
+<h2 data-en="Get Galacean Effects Viewer">获取 Galacean Effects Viewer</h2>
+<p data-en="Local build only. Build the package from source on Windows.">本地开发版，暂未发布公开安装包。已有源码时，可在 Windows 上构建。</p>
+<div class="download-buttons"><a class="download-button" href="develop.html#package"><img alt="" src="assets/galacean-effects-official.png"/><span data-en="Build .qlplugin">构建 .qlplugin</span></a><a class="download-button" href="https://quicklookapp.vercel.app/" rel="noopener" target="_blank"><img alt="" src="assets/quicklook-icon.png"/><span data-en="QuickLook official download ↗">QuickLook 官方下载 ↗</span></a><a class="download-button" href="develop.html"><img alt="" src="assets/github_top.png"/><span data-en="Developer guide →">源码结构与开发 →</span></a></div>
+<span class="download-note">.qlplugin · Windows 10 / 11 · QuickLook 4.x · GPL-3.0</span>
+</div>
+</section>
+</main>
+<footer class="page-footer"><div class="wrap"><div><strong data-en="Galacean Effects Viewer">Galacean Effects Viewer</strong><p data-en="An independent animation viewer for QuickLook on Windows.">独立开发的 Windows QuickLook 动效预览插件。</p></div><div><a data-en="Effects runtime" href="https://github.com/galacean/effects-runtime">Effects 运行时</a><a href="https://github.com/QL-Win/QuickLook" rel="noopener" target="_blank">QuickLook</a><a data-en="Effects editor" href="https://www.galacean.com/effects/">动效编辑器</a></div></div><div class="wrap footer-fine"><span>GPL-3.0 · Effects Viewer</span><span data-en="Independent project. Marks and samples belong to their respective owners.">本插件与上游项目无隶属关系，标识及样例归各自权利人所有。</span></div></footer>
+</div>
+<div class="help"><button aria-controls="help-panel" aria-expanded="false" aria-label="常见问题" id="help-toggle" type="button"><img alt="" height="96" src="assets/cs.png" width="96"/></button><aside hidden="" id="help-panel"><h2 data-en="Frequently asked questions">常见问题</h2><details>
+<summary>
+<span data-en="Will it take over other JSON or ZIP files?">会接管普通 JSON 和 ZIP 吗？</span>
+</summary>
+<p>
+<span data-en="Only scene JSON with top-level playerVersion and compositions keys, or a ZIP containing one, qualifies. Studio .vfx projects are excluded.">只识别顶层含 playerVersion 和 compositions 的场景 JSON 或含此类文件的 ZIP。不接管 .vfx 工程。</span>
+</p>
+</details><details>
+<summary>
+<span data-en="Does previewing edit my files?">预览会修改源文件吗？</span>
+</summary>
+<p>
+<span data-en="Preview leaves your scene and resources intact. Saving or copying a frame creates a PNG alongside the file.">预览不修改场景和资源。主动保存或复制当前帧会在同目录写入 PNG。</span>
+</p>
+</details><details>
+<summary>
+<span data-en="What do I need?">运行环境有什么要求？</span>
+</summary>
+<p>
+<span data-en="Use desktop QuickLook 4.x with WebView2 on Windows 10/11. The Store version is untested. Spine exports require a Spine Editor license.">建议使用 Windows 10/11 桌面版 QuickLook 4.x 和 WebView2。Store 版尚未实测。使用 Spine 导出内容需自行持有 Spine Editor 许可证。</span>
+</p>
+</details></aside></div>
+
+<dialog>
+<button aria-label="Esc">×</button>
+<img alt="QuickLook"/>
+</dialog><script id="samples" type="application/json">{"items": [{"id": "1403", "name": "关闭.png", "duration": 6.52, "type": "1", "delay": 0}, {"id": "1404", "name": "光斑1", "duration": 5.16, "type": "1", "delay": 0.6}, {"id": "1405", "name": "椭圆形备份 5.png", "duration": 5.16, "type": "3", "delay": 0.6}, {"id": "1406", "name": "光斑2", "duration": 5.16, "type": "1", "delay": 0.6}, {"id": "1407", "name": "椭圆形备份 4.png", "duration": 5.16, "type": "3", "delay": 0.6}, {"id": "1408", "name": "xx.png", "duration": 20.42, "type": "1", "delay": 0}, {"id": "1409", "name": "xx2.png", "duration": 20.42, "type": "1", "delay": 0}, {"id": "1410", "name": "xx.png", "duration": 20.42, "type": "1", "delay": 0.12}, {"id": "1411", "name": "xx.png", "duration": 20.42, "type": "1", "delay": 0.44}, {"id": "1412", "name": "xx.png", "duration": 20.42, "type": "1", "delay": 0.6}, {"id": "1413", "name": "g.png", "duration": 20.42, "type": "1", "delay": 0}, {"id": "1414", "name": "g.png", "duration": 20.42, "type": "1", "delay": 0.12}, {"id": "1415", "name": "g.png", "duration": 20.42, "type": "1", "delay": 0.44}, {"id": "1416", "name": "g.png", "duration": 20.42, "type": "1", "delay": 0.6}, {"id": "1417", "name": "光_2_00015.png", "duration": 1.7667, "type": "1", "delay": 0.3333}, {"id": "1418", "name": "FX-虹光-HalfSize.png", "duration": 10, "type": "1", "delay": 0.3333}, {"id": "1419", "name": "虹光 4", "duration": 1.7667, "type": "3", "delay": 0.33}, {"id": "1420", "name": "光3_00012.png", "duration": 3.4333, "type": "1", "delay": 0}, {"id": "1421", "name": "光222", "duration": 20, "type": "3", "delay": 0}, {"id": "1422", "name": "光_00048.png", "duration": 5.6, "type": "1", "delay": 0.6}, {"id": "1423", "name": "金色粒子", "duration": 2, "type": "2", "delay": 0.19}, {"id": "1424", "name": "金色粒子 (1)", "duration": 2, "type": "2", "delay": 0.52}, {"id": "1425", "name": "卡片 (4)", "duration": 6, "type": "1", "delay": 0}, {"id": "1426", "name": "卡片", "duration": 6, "type": "1", "delay": 0}, {"id": "1427", "name": "卡片 (1)", "duration": 6, "type": "1", "delay": 0}, {"id": "1428", "name": "卡片 (3)", "duration": 6, "type": "1", "delay": 0}, {"id": "1430", "name": "spine_483", "duration": 4.2, "type": "spine", "delay": 0}, {"id": "1431", "name": "spine_483 (2)", "duration": 2.6667, "type": "spine", "delay": 4.2}, {"id": "1432", "name": "null_1159", "duration": 9.7, "type": "3", "delay": 0}, {"id": "1433", "name": "卡片 (2)", "duration": 6, "type": "1", "delay": 0}, {"id": "1434", "name": "弹窗控制器", "duration": 6.52, "type": "3", "delay": 0}, {"id": "1435", "name": "img_0.png", "duration": 2.54, "type": "1", "delay": 0.6}, {"id": "1436", "name": "img_0.png", "duration": 2.54, "type": "1", "delay": 0.6}, {"id": "1437", "name": "img_0.png", "duration": 2.54, "type": "1", "delay": 0.6}, {"id": "1438", "name": "img_0.png", "duration": 2.54, "type": "1", "delay": 0.6}, {"id": "1439", "name": "saoguang22", "duration": 1.56, "type": "3", "delay": 0.6}, {"id": "1440", "name": "img_0.png", "duration": 2.55, "type": "1", "delay": 1.56}, {"id": "1441", "name": "img_0.png", "duration": 2.55, "type": "1", "delay": 1.56}, {"id": "1442", "name": "img_0.png", "duration": 2.55, "type": "1", "delay": 1.56}, {"id": "1443", "name": "img_0.png", "duration": 2.55, "type": "1", "delay": 1.56}, {"id": "1444", "name": "saoguang22", "duration": 1.56, "type": "3", "delay": 1.56}, {"id": "1445", "name": "按钮1.png_sprite", "duration": 6.16, "type": "1", "delay": 0}, {"id": "1446", "name": "按钮1.png", "duration": 6.16, "type": "3", "delay": 0}, {"id": "1447", "name": "0.png", "duration": 1.48, "type": "3", "delay": 1.52}, {"id": "1448", "name": "皇冠蒙版", "duration": 6.16, "type": "1", "delay": 0}, {"id": "1449", "name": "+.png", "duration": 5.28, "type": "1", "delay": 1.52}, {"id": "1450", "name": "0.png_sprite", "duration": 0.36, "type": "1", "delay": 1.52}, {"id": "1451", "name": "110.png", "duration": 0.04, "type": "1", "delay": 1.88}, {"id": "1452", "name": "148.png", "duration": 0.04, "type": "1", "delay": 1.92}, {"id": "1453", "name": "200-燕子.png", "duration": 3.28, "type": "1", "delay": 1.96}, {"id": "1454", "name": "按钮1.png", "duration": 6.16, "type": "3", "delay": 0}, {"id": "1455", "name": "绿植.png_sprite", "duration": 5.6, "type": "1", "delay": 0}, {"id": "1456", "name": "绿植.png", "duration": 5.6, "type": "3", "delay": 0}, {"id": "1457", "name": "数字2", "duration": 3.64, "type": "3", "delay": 1.52}, {"id": "1458", "name": "位图2 (1).png", "duration": 5.28, "type": "1", "delay": 1.52}, {"id": "1459", "name": "按钮1.png", "duration": 6.16, "type": "3", "delay": 0}, {"id": "1461", "name": "按钮蒙版", "duration": 6.52, "type": "1", "delay": 0}, {"id": "1463", "name": "按钮 (1)", "duration": 6.52, "type": "1", "delay": 0}, {"id": "1464", "name": "按钮扫光", "duration": 1.92, "type": "1", "delay": 0}, {"id": "1465", "name": "按钮扫光", "duration": 1.92, "type": "1", "delay": 1.92}, {"id": "1466", "name": "按钮控制器", "duration": 6.52, "type": "3", "delay": 0}, {"id": "1467", "name": "卡片副标题-已定 (1)", "duration": 3, "type": "1", "delay": 0}, {"id": "1468", "name": "卡片主标题-已定", "duration": 3, "type": "1", "delay": 0}, {"id": "1469", "name": "副标题数字-feng", "duration": 4.2, "type": "1", "delay": 1.4}, {"id": "1470", "name": "副标题 -feng", "duration": 4.2, "type": "1", "delay": 1.39}, {"id": "1472", "name": "主标题 (1)", "duration": 5.6, "type": "1", "delay": 0}, {"id": "1473", "name": "卡片发光2", "duration": 1, "type": "1", "delay": 0}, {"id": "1474", "name": "卡片发光", "duration": 1, "type": "1", "delay": 0}, {"id": "1475", "name": "buttonClick", "type": "4", "duration": 5, "delay": 1}, {"id": "1476", "name": "iconClick", "type": "4", "duration": 5, "delay": 1}], "times": [700, 700, 600, 700, 600, 500, 600, 700, 800, 600, 500, 600, 700, 600, 600, 700, 600, 600, 500, 700, 600, 600, 600, 700, 500, 600, 500, 500, 600, 600, 600, 700, 500, 700, 700, 600]}</script><script defer="" src="landing.js"></script><script defer="" src="examples.js"></script><script defer src="./preview-ux.js"></script>
+</body>
+</html>
