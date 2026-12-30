@@ -6,13 +6,12 @@
 
 <p align="center"><a href="README.md">English</a> | <a href="README.zh-CN.md">简体中文</a></p>
 
-用于预览 **Galacean Effects** 动效场景的 [QuickLook](https://github.com/QL-Win/QuickLook) 插件。面板基于 WebView2 与 `@galacean/effects` 2.11.2 浏览器运行时，支持编辑器「发布」生成的场景 JSON（同级 `images/`、`downgrade/`、`media/`、`bins/` 资源目录）以及「导出 Web 产物」的 ZIP 压缩包，并提供播放控制、场景信息与中英双语界面。在线介绍页：https://yancongya.github.io/QuickLook.Plugin.GalaceanEffectsViewer/ —— [下载最新 Release](https://github.com/yancongya/QuickLook.Plugin.GalaceanEffectsViewer/releases/latest) 或从源码构建。
+用于预览 **Galacean Effects** 动效场景的 [QuickLook](https://github.com/QL-Win/QuickLook) 插件。面板基于 WebView2 与 [`@galacean/effects`](https://github.com/galacean/effects-runtime) 2.11.2 浏览器运行时，支持编辑器「发布」生成的场景 JSON（同级 `images/`、`downgrade/`、`media/`、`bins/` 资源目录）以及「导出 Web 产物」的 ZIP 压缩包，并提供播放控制、场景信息与中英双语界面。在线介绍页：https://yancongya.github.io/QuickLook.Plugin.GalaceanEffectsViewer/ —— [下载最新 Release](https://github.com/yancongya/QuickLook.Plugin.GalaceanEffectsViewer/releases/latest) 或从源码构建。
 
 ## 相关仓库
 
 | 仓库 | 说明 |
 | --- | --- |
-| [quicklook-workspace](https://github.com/yancongya/quicklook-workspace) | 总管仓库：统一管理 QuickLook 插件族的脚本、清单和构建投放 |
 | [quicklook-plugin-ship](https://github.com/yancongya/quicklook-plugin-ship) | 插件族开发与发布规范（Agent Skill）：打包、Release 说明、CI、宿主冒烟测试 |
 | [QuickLook.Plugin.SvgaViewer](https://github.com/yancongya/QuickLook.Plugin.SvgaViewer) | SVGA 动画预览插件 |
 | [QuickLook.Plugin.PagViewer](https://github.com/yancongya/QuickLook.Plugin.PagViewer) | PAG 动画预览插件 |

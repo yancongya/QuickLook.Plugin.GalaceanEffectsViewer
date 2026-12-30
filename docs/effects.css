@@ -160,3 +160,27 @@ body #preview video:not([data-ready]){visibility:hidden}
 body #preview .screen{background:#202020 url(assets/real-playback.zh.png) center/cover no-repeat}
 html[lang=en] body #preview .screen{background-image:url(assets/real-playback.en.png)}
 
+/* Mobile polish: 44px header controls and practical touch targets in the live examples. */
+@media(max-width:800px){
+ body .fixedHeaderContainer header.site-header{gap:6px;padding:0 14px}
+ body .fixedHeaderContainer .site-brand{display:inline-flex;align-items:center;min-height:44px}
+ body .fixedHeaderContainer header.site-header .header-actions{gap:0}
+ body .fixedHeaderContainer header.site-header .header-actions>button{display:inline-flex;align-items:center;justify-content:center;width:44px;min-width:44px;height:44px;min-height:44px;padding:0}
+ body .fixedHeaderContainer .header-actions .header-cta{min-height:44px;height:44px;padding:0 12px}
+ body .docs-tabs button{min-width:44px;min-height:44px;padding:8px 10px;font-size:12px}
+ body .scene figcaption .scene-actions button{min-width:44px;min-height:44px}
+ body .scene .tools .peak{min-height:44px}
+ body .scene .rows button{min-height:44px}
+ body .scene .chooser button,body .wizard button{min-width:44px;min-height:44px}
+ body .hero-quicklinks a{display:inline-flex;align-items:center;min-height:44px;padding:4px 0;font-size:11px}
+ body .hero-quicklinks .ql-info{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
+ body .download-note{font-size:11px}
+ body .page-footer a{display:inline-flex;align-items:center;min-height:44px}
+ body .development-intro .story-wrap>a,body .developer-links a,body .pain-row>a{display:inline-flex;align-items:center;min-height:44px}
+ body .page-footer .footer-fine{font-size:11px}
+}
+
+
+@media(max-width:460px){
+ body .fixedHeaderContainer .header-actions .header-cta{display:none}
+}

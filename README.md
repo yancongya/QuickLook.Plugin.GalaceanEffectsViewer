@@ -6,13 +6,12 @@
 
 <p align="center"><a href="README.md">English</a> | <a href="README.zh-CN.md">简体中文</a></p>
 
-A [QuickLook](https://github.com/QL-Win/QuickLook) plugin for previewing **Galacean Effects** scenes. The panel is built on WebView2 with the `@galacean/effects` 2.11.2 browser runtime, supporting both editor “Publish” scene JSON (with sibling `images/`, `downgrade/`, `media/`, and `bins/` asset folders) and “Export Web” ZIP packages, with playback controls, a scene info panel, and a bilingual UI. Landing page: https://yancongya.github.io/QuickLook.Plugin.GalaceanEffectsViewer/ — [download the latest release](https://github.com/yancongya/QuickLook.Plugin.GalaceanEffectsViewer/releases/latest) or build from source.
+A [QuickLook](https://github.com/QL-Win/QuickLook) plugin for previewing **Galacean Effects** scenes. The panel is built on WebView2 with the [`@galacean/effects`](https://github.com/galacean/effects-runtime) 2.11.2 browser runtime, supporting both editor “Publish” scene JSON (with sibling `images/`, `downgrade/`, `media/`, and `bins/` asset folders) and “Export Web” ZIP packages, with playback controls, a scene info panel, and a bilingual UI. Landing page: https://yancongya.github.io/QuickLook.Plugin.GalaceanEffectsViewer/ — [download the latest release](https://github.com/yancongya/QuickLook.Plugin.GalaceanEffectsViewer/releases/latest) or build from source.
 
 ## Related repositories
 
 | Repository | Description |
 | --- | --- |
-| [quicklook-workspace](https://github.com/yancongya/quicklook-workspace) | Workspace (meta) repository for the QuickLook plugin family: shared scripts and manifest |
 | [quicklook-plugin-ship](https://github.com/yancongya/quicklook-plugin-ship) | Development and release guidelines (Agent Skill) for the plugin family |
 | [QuickLook.Plugin.SvgaViewer](https://github.com/yancongya/QuickLook.Plugin.SvgaViewer) | SVGA animation preview plugin |
 | [QuickLook.Plugin.PagViewer](https://github.com/yancongya/QuickLook.Plugin.PagViewer) | PAG animation preview plugin |
