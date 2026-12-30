@@ -16,6 +16,7 @@ A [QuickLook](https://github.com/QL-Win/QuickLook) plugin for previewing **Galac
 | [QuickLook.Plugin.SvgaViewer](https://github.com/yancongya/QuickLook.Plugin.SvgaViewer) | SVGA animation preview plugin |
 | [QuickLook.Plugin.PagViewer](https://github.com/yancongya/QuickLook.Plugin.PagViewer) | PAG animation preview plugin |
 | [QuickLook.Plugin.AlphaVideoViewer](https://github.com/yancongya/QuickLook.Plugin.AlphaVideoViewer) | Alpha-channel transparent video preview plugin |
+| [QuickLook.Plugin.MotionViewer](https://github.com/yancongya/QuickLook.Plugin.MotionViewer) | Aggregate preview plugin for PAG, SVGA, Alpha Video and Galacean Effects |
 | [QuickLook.Plugin.PluginManager](https://github.com/yancongya/QuickLook.Plugin.PluginManager) | QuickLook data-folder plugin manager |
 | [QuickLook](https://github.com/QL-Win/QuickLook) | QuickLook host application |
 
@@ -110,15 +111,25 @@ powershell -ExecutionPolicy Bypass -File Scripts/test-host.ps1
 ## Project structure
 
 ```
-├── Plugin.cs                           # IViewer entry (Priority 20; JSON/ZIP content detection)
+├── MotionCore/                         # Synced shared-core snapshot (manifest.json verified; do not edit by hand)
+├── MotionModule.targets                # Module compile declaration shared by standalone and aggregate builds
+├── Plugin.cs                           # Galacean Effects format module (.json/.zip content detection) and standalone entry (Priority 20)
 ├── GalaceanSceneDetector.cs            # Top-level field and in-ZIP scene detection
-├── GalaceanViewerPanel.xaml(.cs)       # WebView2 panel, virtual host, and asset routing
-├── Resources/Web/                      # Runtime, official plugins, and player.html UI
+├── GalaceanViewerPanel.xaml(.cs)       # Galacean Effects playback adapter panel, virtual host and asset routing
+├── Resources/Web/                      # Runtime, official plugins and player.html format adapter UI
 ├── Samples/                            # Manual preview samples
 ├── Translations.config                 # Chinese/English translations
 ├── Scripts/                            # build.ps1 / update-version.ps1 / capture-screenshots.ps1 / test-host.ps1
 └── docs/assets/                        # README logo and real-panel screenshots
 ```
+
+### Shared core and maintenance
+
+This repository owns only the Galacean Effects format business: the `Format` in `Plugin.cs` handles the `.json` / `.zip` extensions and the standalone entry point (Priority 20), `GalaceanSceneDetector` performs top-level `playerVersion` / `compositions` and in-ZIP scene detection, and `GalaceanViewerPanel` plus `Resources/Web` own asset routing, playback adaptation and runtime assets.
+
+The shared WPF shell, WebView2 lifecycle, message bridge, export, localization, common player controls, background interaction, performance sampling and shared web layout/interactions are maintained in `MotionViewer.Core/Shared` and synchronized into this repository as the `MotionCore/` snapshot (with a `manifest.json` hash) by `sync-motion-core.py`. Do not edit `MotionCore/` by hand: change the shared core at its source, sync it, then verify and build both the standalone and aggregate plugins.
+
+[QuickLook.Plugin.MotionViewer](https://github.com/yancongya/QuickLook.Plugin.MotionViewer) is the aggregate four-format preview plugin (Priority 101, with a format takeover menu) and reuses the same shared core and four format modules. In the aggregate workspace, `scripts/build-motion.ps1` first syncs the core snapshots automatically and then builds MotionViewer directly from the latest format-module sources, so shared-core fixes and format-business updates in this repository flow into the aggregate preview plugin on its next build. The standalone plugin keeps its own Priority and package and is released separately.
 
 ## Feedback
 
