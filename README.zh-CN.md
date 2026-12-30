@@ -20,6 +20,8 @@
 | [QuickLook.Plugin.PluginManager](https://github.com/yancongya/QuickLook.Plugin.PluginManager) | QuickLook 数据目录插件管理器 |
 | [QuickLook](https://github.com/QL-Win/QuickLook) | QuickLook 官方宿主 |
 
+> 开发与发版请配合全局 [quicklook-plugin-ship](https://github.com/yancongya/quicklook-plugin-ship) Agent Skill 使用：通过 `skilldo install --url https://github.com/yancongya/quicklook-plugin-ship` 安装，本地开发可用 `skilldo track-local` 指向本地仓库；本仓库不内嵌 Skill 副本。
+
 ## 功能特性
 
 - **两种真实输入**：场景 `.json`（读取同目录资源）与 Web 导出 `.zip`（自动定位包内场景 JSON，按 ZIP 条目提供相对资源）；Priority 20，只在文件内容包含顶层 `playerVersion` 与 `compositions` 时接管
@@ -33,7 +35,9 @@
 
 ## 界面预览
 
-以下截图为 `Scripts/capture-screenshots.ps1` 驱动真实 WPF/WebView2 面板自动生成的实拍图（1000×700 逻辑视口、2× 输出，使用仓库内 `Samples/find-flower/flower.json`，含图片目录与 Spine 插件）。
+以下截图为 `Scripts/capture-screenshots.ps1` 驱动真实 WPF/WebView2 面板自动生成的实拍图（1000×700 逻辑视口、2× 输出，使用仓库内 `Samples/find-flower/flower.json`，含图片目录与 Spine 插件）。演示视频由 `Scripts/record-demo.ps1` 生成：Windows 11 风格文件资源管理器为界面模拟，演示选中 `find-flower.zip` 后按 Space 以居中浮层窗口打开真实预览、切换选中 `gradient.json` 并再次按 Space 关闭；浮层预览画面均来自真实插件面板录制，覆盖播放/暂停、逐帧、信息、文件结构、播放选项、背景切换，以及画布滚轮缩放、拖拽平移和双击复位。
+
+https://github.com/user-attachments/assets/e7e3b248-e0fc-4af2-8761-cbbeebec7bc0
 
 | 播放与时间轴 | 文件信息与性能 |
 | --- | --- |

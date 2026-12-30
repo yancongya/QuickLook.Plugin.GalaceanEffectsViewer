@@ -20,6 +20,8 @@ A [QuickLook](https://github.com/QL-Win/QuickLook) plugin for previewing **Galac
 | [QuickLook.Plugin.PluginManager](https://github.com/yancongya/QuickLook.Plugin.PluginManager) | QuickLook data-folder plugin manager |
 | [QuickLook](https://github.com/QL-Win/QuickLook) | QuickLook host application |
 
+> Development and release work uses the global [quicklook-plugin-ship](https://github.com/yancongya/quicklook-plugin-ship) Agent Skill. Install it with `skilldo install --url https://github.com/yancongya/quicklook-plugin-ship` (or `skilldo track-local` for a local checkout); this repository does not bundle a copy.
+
 ## Features
 
 - **Two real input types**: scene `.json` (served with its sibling asset folder) and Web-exported `.zip` (locates the scene JSON inside the archive and serves relative assets from ZIP entries); Priority 20, and only takes over when the file contains top-level `playerVersion` and `compositions`
@@ -33,7 +35,9 @@ A [QuickLook](https://github.com/QL-Win/QuickLook) plugin for previewing **Galac
 
 ## Screenshots
 
-These images are real captures produced by `Scripts/capture-screenshots.ps1` driving the actual WPF/WebView2 panel (1000×700 CSS viewport at 2× output, using `Samples/find-flower/flower.json`, which includes an image folder and the Spine plugin).
+These images are real captures produced by `Scripts/capture-screenshots.ps1` driving the actual WPF/WebView2 panel (1000×700 CSS viewport at 2× output, using `Samples/find-flower/flower.json`, which includes an image folder and the Spine plugin). The demo video is produced by `Scripts/record-demo.ps1`: the Windows 11-style File Explorer is a UI mockup that selects `find-flower.zip`, presses Space to open the real preview as a centered floating window, switches to `gradient.json`, and closes with Space; the preview window frames are captured from the real plugin. It covers playback, frame stepping, info, file structure, playback options, background switching, and canvas zoom / drag-pan / double-click reset.
+
+https://github.com/user-attachments/assets/e7e3b248-e0fc-4af2-8761-cbbeebec7bc0
 
 | Playback & Timeline | Info & Performance |
 | --- | --- |
