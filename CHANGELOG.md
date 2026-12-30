@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [1.0.0] - 2026-12-30
 
 ### Added
 - QuickLook plugin for previewing Galacean Effects scenes from scene `.json` (with sibling asset folders) and Web-exported `.zip` packages

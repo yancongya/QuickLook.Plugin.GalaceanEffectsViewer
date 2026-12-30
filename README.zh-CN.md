@@ -6,7 +6,7 @@
 
 <p align="center"><a href="README.md">English</a> | <a href="README.zh-CN.md">简体中文</a></p>
 
-用于预览 **Galacean Effects** 动效场景的 [QuickLook](https://github.com/QL-Win/QuickLook) 插件。面板基于 WebView2 与 `@galacean/effects` 2.11.2 浏览器运行时，支持编辑器「发布」生成的场景 JSON（同级 `images/`、`downgrade/`、`media/`、`bins/` 资源目录）以及「导出 Web 产物」的 ZIP 压缩包，并提供播放控制、场景信息与中英双语界面。在线介绍页：https://yancongya.github.io/QuickLook.Plugin.GalaceanEffectsViewer/ —— 尚未发布公开 Release，当前可先从源码构建。
+用于预览 **Galacean Effects** 动效场景的 [QuickLook](https://github.com/QL-Win/QuickLook) 插件。面板基于 WebView2 与 `@galacean/effects` 2.11.2 浏览器运行时，支持编辑器「发布」生成的场景 JSON（同级 `images/`、`downgrade/`、`media/`、`bins/` 资源目录）以及「导出 Web 产物」的 ZIP 压缩包，并提供播放控制、场景信息与中英双语界面。在线介绍页：https://yancongya.github.io/QuickLook.Plugin.GalaceanEffectsViewer/ —— [下载最新 Release](https://github.com/yancongya/QuickLook.Plugin.GalaceanEffectsViewer/releases/latest) 或从源码构建。
 
 ## 相关仓库
 
@@ -42,13 +42,12 @@
 
 ## 安装
 
-当前尚未发布 GitHub Release，请从源码构建：
+从 [最新 Release](https://github.com/yancongya/QuickLook.Plugin.GalaceanEffectsViewer/releases/latest) 下载 `QuickLook.Plugin.GalaceanEffectsViewer.qlplugin`：
 
-1. 在工程根目录运行 `powershell -ExecutionPolicy Bypass -File Scripts\build.ps1` 生成 `QuickLook.Plugin.GalaceanEffectsViewer.qlplugin`
-2. 确保 QuickLook 正在运行
-3. 选中生成的 `.qlplugin` 文件，按空格键预览
-4. 点击「安装 / Click here to install this plugin」交给官方安装器
-5. 重启 QuickLook
+1. 确保 QuickLook 正在运行
+2. 选中下载的 `QuickLook.Plugin.GalaceanEffectsViewer.qlplugin` 文件，按空格键预览
+3. 点击「安装 / Click here to install this plugin」交给官方安装器
+4. 重启 QuickLook
 
 ## 使用方法
 

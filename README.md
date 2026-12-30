@@ -6,7 +6,7 @@
 
 <p align="center"><a href="README.md">English</a> | <a href="README.zh-CN.md">简体中文</a></p>
 
-A [QuickLook](https://github.com/QL-Win/QuickLook) plugin for previewing **Galacean Effects** scenes. The panel is built on WebView2 with the `@galacean/effects` 2.11.2 browser runtime, supporting both editor “Publish” scene JSON (with sibling `images/`, `downgrade/`, `media/`, and `bins/` asset folders) and “Export Web” ZIP packages, with playback controls, a scene info panel, and a bilingual UI. Landing page: https://yancongya.github.io/QuickLook.Plugin.GalaceanEffectsViewer/ — no public Release yet; build from source for now.
+A [QuickLook](https://github.com/QL-Win/QuickLook) plugin for previewing **Galacean Effects** scenes. The panel is built on WebView2 with the `@galacean/effects` 2.11.2 browser runtime, supporting both editor “Publish” scene JSON (with sibling `images/`, `downgrade/`, `media/`, and `bins/` asset folders) and “Export Web” ZIP packages, with playback controls, a scene info panel, and a bilingual UI. Landing page: https://yancongya.github.io/QuickLook.Plugin.GalaceanEffectsViewer/ — [download the latest release](https://github.com/yancongya/QuickLook.Plugin.GalaceanEffectsViewer/releases/latest) or build from source.
 
 ## Related repositories
 
@@ -42,13 +42,12 @@ These images are real captures produced by `Scripts/capture-screenshots.ps1` dri
 
 ## Installation
 
-No GitHub Release has been published yet; build from source:
+Download `QuickLook.Plugin.GalaceanEffectsViewer.qlplugin` from the [latest release](https://github.com/yancongya/QuickLook.Plugin.GalaceanEffectsViewer/releases/latest):
 
-1. Run `powershell -ExecutionPolicy Bypass -File Scripts\build.ps1` in the project root to produce `QuickLook.Plugin.GalaceanEffectsViewer.qlplugin`
-2. Make sure QuickLook is running
-3. Select the generated `.qlplugin` file and press Space to preview it
-4. Click “Click here to install this plugin” to hand it to the official installer
-5. Restart QuickLook
+1. Make sure QuickLook is running
+2. Select the downloaded `QuickLook.Plugin.GalaceanEffectsViewer.qlplugin` file and press Space to preview it
+3. Click “Click here to install this plugin” to hand it to the official installer
+4. Restart QuickLook
 
 ## Usage
 
