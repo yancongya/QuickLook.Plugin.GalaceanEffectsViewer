@@ -1,21 +1,14 @@
-const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const motionButton = document.getElementById('motion');
 const $=s=>document.querySelector(s);
 const hero = document.querySelector('.original-hero');
-let motionPaused = reduced.matches;
+let motionPaused = false;
 function syncMotion(){
   document.body.dataset.motion=motionPaused?'paused':'playing';
-  motionButton.setAttribute('aria-pressed',String(motionPaused));
-  motionButton.setAttribute('aria-label',motionPaused?'播放页面动效':'暂停页面动效');
-  motionButton.textContent=motionPaused?'▷':'Ⅱ';
   
   syncFlow();
   if(motionPaused||document.hidden) document.querySelectorAll('video').forEach(video=>video.pause());
   hero.contentWindow?.postMessage({type:'motion',paused:motionPaused||document.hidden},location.origin);
 }
 hero.addEventListener('load',syncMotion);
-motionButton.addEventListener('click',()=>{motionPaused=!motionPaused;syncMotion()});
-reduced.addEventListener('change',()=>{motionPaused=reduced.matches;syncMotion()});
 document.addEventListener('visibilitychange',syncMotion);
 syncMotion();
 
@@ -29,7 +22,6 @@ const revealGroups = [
   ]),
   ['#demo .demo-copy', '#demo .demo-media'],
   ['#docs .docs-copy', '#docs .docs-panel'],
-  ['#install .install-steps', '#install .install-copy'],
   ['#dev .story-heading', '#dev .developer-workspace'],
   ['#download h2', '#download p', '#download .download-buttons', '#download .download-note'],
   ['.page-footer .wrap:first-child', '.page-footer .footer-fine']
@@ -57,14 +49,16 @@ if ('IntersectionObserver' in window) {
 }
 const helpToggle = document.getElementById('help-toggle');
 const helpPanel = document.getElementById('help-panel');
-helpToggle.addEventListener('click', () => {
+helpToggle?.addEventListener('click', () => {
   helpPanel.hidden = !helpPanel.hidden;
   helpToggle.setAttribute('aria-expanded', String(!helpPanel.hidden));
 });
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape') {
-    helpPanel.hidden = true;
-    helpToggle.setAttribute('aria-expanded', 'false');
+    if (helpPanel && helpToggle) {
+      helpPanel.hidden = true;
+      helpToggle.setAttribute('aria-expanded', 'false');
+    }
     document.querySelector('.desktop-nav').classList.remove('open');
     document.getElementById('menu').setAttribute('aria-expanded', 'false');
   }
@@ -78,6 +72,18 @@ document.querySelectorAll('.desktop-nav a').forEach(link => link.addEventListene
   document.querySelector('.desktop-nav').classList.remove('open');
   menu.setAttribute('aria-expanded', 'false');
 }));
+
+document.querySelectorAll('.ql-what-cells li').forEach(card => {
+  card.addEventListener('pointermove', event => {
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty('--spot-x', `${event.clientX - rect.left}px`);
+    card.style.setProperty('--spot-y', `${event.clientY - rect.top}px`);
+  });
+  card.addEventListener('pointerleave', () => {
+    card.style.removeProperty('--spot-x');
+    card.style.removeProperty('--spot-y');
+  });
+});
 
 const language = document.getElementById('language');
 let english = false;
@@ -131,7 +137,7 @@ const storyObserver=new IntersectionObserver(entries=>{
 document.querySelectorAll('.workflow-graphic,.story-motion').forEach(graphic=>storyObserver.observe(graphic));
 
 const sectionLinks=[...document.querySelectorAll('.desktop-nav a[href^="#"]')];
-const sectionGroups=[['top','top'],['why','why'],['features','features'],['demo','features'],['docs','docs'],['install','install'],['dev','dev'],['download','install']];
+const sectionGroups=[['top','top'],['why','why'],['features','features'],['demo','features'],['docs','docs'],['about','about'],['faq','about'],['download','download'],['dev','dev']];
 function activateNavigation(id){
  sectionLinks.forEach(link=>{
   const active=link.hash==='#'+id;link.classList.toggle('active',active);

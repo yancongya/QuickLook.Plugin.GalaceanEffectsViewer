@@ -25,4 +25,8 @@ document.addEventListener('keydown', event => {
     menu.setAttribute('aria-expanded', 'false');
   }
 });
+nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+  nav.classList.remove('open');
+  menu.setAttribute('aria-expanded', 'false');
+}));
 if(new URLSearchParams(location.search).get('lang')==='en')language.click();

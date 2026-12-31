@@ -1,7 +1,6 @@
 // Navigation, reveal groups and tabs adapted from SvgaViewer 2b4018c.
 const $=s=>document.querySelector(s);
-const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-let motionPaused=reduced.matches, english=new URLSearchParams(location.search).get('lang')==='en';
+let motionPaused=false, english=new URLSearchParams(location.search).get('lang')==='en';
 // Section entrances and exits share the existing motion preference and pause control.
 const revealGroups = [
   ['#top .main-content', '#top .original-hero'],
@@ -95,16 +94,11 @@ const video=$('#player video'), panel=$('#player'), key=$('#space'),hero=$('.ori
 let visible=false, open=true, manualPause=false;
 function sync(){
  document.body.dataset.motion=motionPaused?'paused':'playing';
- $('#motion').textContent=motionPaused?'▷':'Ⅱ';
- $('#motion').setAttribute('aria-pressed',motionPaused);
- $('#motion').setAttribute('aria-label',motionPaused?(english?'Resume motion':'播放动效'):(english?'Pause motion':'暂停动效'));
  if(document.hidden||motionPaused) $('.frame-demo video')?.pause();
  if(!video)return;
  if(visible && open && !document.hidden && !motionPaused && !manualPause)video.play().catch(()=>{});
  else video.pause();
 }
-$('#motion').onclick=()=>{motionPaused=!motionPaused;sync()};
-reduced.onchange=()=>{motionPaused=reduced.matches;sync()};
 document.addEventListener('visibilitychange',sync);
 const translated=document.querySelectorAll('[data-en]');
 translated.forEach(e=>e.dataset.zh=e.innerHTML);

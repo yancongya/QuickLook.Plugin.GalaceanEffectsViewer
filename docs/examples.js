@@ -5,7 +5,7 @@
  const tr=(zh,en)=>english?en:zh;
  const select=(list,i)=>list.forEach((b,k)=>b.setAttribute('aria-pressed',i===k));
  const formats=all('.chooser button');
- let format=0,step=0;
+ let format=0;
  function tree(i){
   format=i;select(formats,i);
   $('.tree pre').textContent=(i?'find-flower.zip':'find-flower/')+'\n'+
@@ -13,16 +13,6 @@
   $('.tree p').textContent=i?tr('Web 导出包可直接预览，插件在压缩包内读取场景及其资源。','Preview the Web export ZIP directly. The viewer reads assets inside the archive.'):tr('选中 flower.json，保留旁边的资源文件夹。单独复制 JSON 可能导致资源缺失。','Select flower.json and keep the asset folders beside it. Copying just the JSON can break references.');
  }
  formats.forEach((b,i)=>b.onclick=()=>tree(i));
- const steps=all('.install-steps li');
- function walk(i){
-  step=(i+4)%4;
-  steps.forEach((s,k)=>s.classList.toggle('current',k===step));
-  $('.wizard output').textContent=(step+1)+' / 4';
-  $('.back').ariaLabel=tr('上一步','Previous');
-  $('.next span').textContent=step===3?tr('重新演示 ↻','Replay ↻'):tr('下一步 →','Next →');
- }
- $('.back').onclick=()=>walk(step-1);
- $('.next').onclick=()=>walk(step+1);
  const bg=all('[data-bg]'),zoom=$('.swatches input');
  function color(i){
   select(bg,i);
@@ -157,27 +147,17 @@
  });
  $('dialog').addEventListener('close',()=>{tour=true;refreshTour()});
  new IntersectionObserver(([e])=>{inView=e.isIntersecting;refreshTour()}).observe($('.demo-media'));
- let walking=false,walkTimer;
- function animateInstall(){
-  clearInterval(walkTimer);
-  if(!walking||motionPaused||document.hidden)return;
-  walkTimer=setInterval(()=>walk(step+1),3500);
- }
- new IntersectionObserver(([entry])=>{
-  walking=entry.isIntersecting;animateInstall();
- }).observe($('.install-copy'));
- $('.wizard').addEventListener('click',animateInstall);
- function update(){states.forEach(f=>f());refreshTour();animateInstall()}
+ function update(){states.forEach(f=>f());refreshTour()}
  function localize(){
-  tree(format);walk(step);
+  tree(format);
   search.placeholder=tr('搜索元素…','Find item…');
   if(!$('.rows button'))inspect(0);
   update();
  }
  search.oninput();zoom.oninput();color(0);choose(0);measure(0);localize();
  $('#language').addEventListener('click',localize);
- $('#motion').addEventListener('click',update);
- reduced.addEventListener('change',update);
+ $('#motion')?.addEventListener('click',update);
+ matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',update);
  document.addEventListener('visibilitychange',update);
 })();
 
