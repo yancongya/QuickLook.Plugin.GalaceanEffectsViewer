@@ -64,7 +64,7 @@
 ## 本地预览实现记录
 
 - 从 SvgaViewer 2b4018c 复用导航 DOM、滚动定位、章节入场、移动菜单和页签逻辑。播放器改为内联网页示例，默认展开，支持 Space、Esc 和文件切换。品牌使用官方火箭和排版标题，背景使用 galacean-hero-texture.svg。
-- 用 SvgaViewer/docs/assets/svga-download-package-purple.png 作为 ImageGen 输入，输出透明白盒和橙色封条 galacean-package.png。网页通过独立图层叠加官方 512px 图标。quicklook-icon.png 取自同一模板。
+- 用 QuickLook.Plugin.SvgaViewer/docs/assets/svga-download-package-purple.png 作为 ImageGen 输入，输出透明白盒和橙色封条 galacean-package.png。网页通过独立图层叠加官方 512px 图标。quicklook-icon.png 取自同一模板。
 - flower.mp4 由 Edge 中加载的 Resources/Web/player.html 和 Samples/find-flower/flower.json 逐帧渲染，10 秒、24 fps。两种文件入口展示同一场景，网页不解析用户文件。四组双语截图用于面板展示。真实宿主操作视频、样例对外展示授权和发布仍待处理。
 - 本地运行方式为在插件根目录执行 python -m http.server 8176 --bind 127.0.0.1 --directory docs。
 
