@@ -144,7 +144,7 @@ html,body{margin:0;min-width:0;background:transparent;overflow:hidden}body{displ
 @media(prefers-reduced-motion:reduce){.pm-demo .artifact.nudge{animation:none!important}}
 html,body{width:100%;height:100%;margin:0!important;background:transparent!important;overflow:hidden}.pm-demo .scene{background:#202020}.pm-demo .scene video{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transform:scale(1.08)}.pm-demo .controls{z-index:3}.pm-demo .file-mark img{object-fit:contain}
 .pm-demo[data-mode=pag]{--accent:#dd3f17;--soft:#ffe9dd;--deep:#be3e17;--bg:#fff5ed;--tint:#f659171c}
-</style><script defer src="movie.js?v=preload1"></script></head><body><div class="pm-demo" id="pm-stage" data-mode="pag"><div class="aura"></div><div class="artifact" id="pm-artifact" role="group" tabindex="0" aria-label="ZIP 文件和预览播放器"><div class="page-content" id="pm-page"><div class="page-fold"></div><div class="file-mark"><img src="assets/galacean-effects-official.png" alt=""></div><div class="lines"><i></i><i></i><i></i></div><div class="type" id="pm-type">ZIP</div></div><div class="viewer-content" id="pm-viewer"><div class="viewer-head"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="filename" id="pm-filename">find-flower.zip</span></div><div class="scene"><video muted loop playsinline preload="auto" poster="assets/real-playback.zh.png" data-movie="assets/flower.mp4"></video><div class="controls" id="pm-controls"><button class="play-control" id="pm-play" type="button" aria-label="暂停动画" title="播放/暂停"><svg viewBox="0 0 20 20"><path d="M5 4h3v12H5zm7 0h3v12h-3z"/></svg></button><input id="pm-timeline" class="timeline" type="range" min="0" max="10000" step="10" value="0" aria-label="动画时间轴"><span class="clock" id="pm-clock">00:00 / 00:10</span></div></div></div></div><span class="file-caption" id="pm-caption">find-flower.zip</span><div class="marquee" id="pm-marquee" aria-hidden="true"></div><div class="key-row"><button id="pm-key" class="key" type="button" aria-label="按住并松开 Space"><span>SPACE</span></button><span class="key-hint" id="pm-hint">选择文件后点击空格键即可预览</span></div><div class="status" id="pm-status" aria-live="polite">把鼠标移到文件上试试</div></div><script>
+</style><script defer src="movie.js?v=opt1"></script></head><body><div class="pm-demo" id="pm-stage" data-mode="pag"><div class="aura"></div><div class="artifact" id="pm-artifact" role="group" tabindex="0" aria-label="ZIP 文件和预览播放器"><div class="page-content" id="pm-page"><div class="page-fold"></div><div class="file-mark"><img src="assets/galacean-effects-official.png" alt=""></div><div class="lines"><i></i><i></i><i></i></div><div class="type" id="pm-type">ZIP</div></div><div class="viewer-content" id="pm-viewer"><div class="viewer-head"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="filename" id="pm-filename">find-flower.zip</span></div><div class="scene"><video muted loop playsinline preload="metadata" poster="./assets/flower-poster.webp" data-movie="assets/flower.mp4"></video><div class="controls" id="pm-controls"><button class="play-control" id="pm-play" type="button" aria-label="暂停动画" title="播放/暂停"><svg viewBox="0 0 20 20"><path d="M5 4h3v12H5zm7 0h3v12h-3z"/></svg></button><input id="pm-timeline" class="timeline" type="range" min="0" max="10000" step="10" value="0" aria-label="动画时间轴"><span class="clock" id="pm-clock">00:00 / 00:10</span></div></div></div></div><span class="file-caption" id="pm-caption">find-flower.zip</span><div class="marquee" id="pm-marquee" aria-hidden="true"></div><div class="key-row"><button id="pm-key" class="key" type="button" aria-label="按住并松开 Space"><span>SPACE</span></button><span class="key-hint" id="pm-hint">选择文件后点击空格键即可预览</span></div><div class="status" id="pm-status" aria-live="polite">把鼠标移到文件上试试</div></div><script>
 
 (()=>{
 const $=id=>document.getElementById(id);
@@ -152,7 +152,7 @@ const stage=$('pm-stage'),art=$('pm-artifact'),key=$('pm-key'),status=$('pm-stat
 const page=$('pm-page'),viewer=$('pm-viewer'),marquee=$('pm-marquee');
 const FILE={w:104,h:130,r:11},PLAYER={w:332,h:242,r:18};
 let phase='file',held=null,heldPointer=null,animationId=0,raf=0;
-let selected=false,drag=null;
+let userInteracted=false,autoOpened=false;let selected=false,drag=null;
 let inView=true;
 if('IntersectionObserver' in window){
  new IntersectionObserver(es=>{inView=es.some(e=>e.isIntersecting);visualTime()},{threshold:.2}).observe(stage);
@@ -255,7 +255,7 @@ function toggle(){
 }
 stage.addEventListener('pointerdown',e=>{
  if(phase!=='file'||e.target.closest('.key-row'))return;
- if(e.target.closest('#pm-artifact')){e.preventDefault();select(true);return;}
+ if(e.target.closest('#pm-artifact')){e.preventDefault();userInteracted=true;select(true);return;}
  if(e.pointerType!=='mouse'||e.button!==0)return;
  const r=stage.getBoundingClientRect();
  drag={x0:e.clientX-r.left,y0:e.clientY-r.top,moved:false};
@@ -284,6 +284,7 @@ art.addEventListener('animationend',()=>art.classList.remove('nudge'));
 key.addEventListener('pointerdown',e=>{
  if(e.pointerType==='mouse'&&e.button!==0)return;
  if(phase==='transition'||held)return;
+ userInteracted=true;if(e.pointerType!=='mouse'&&phase==='file'&&!selected)select(true);
  e.preventDefault();press('pointer',e.pointerId);
  try{key.setPointerCapture(e.pointerId)}catch(_){}
 });
@@ -349,6 +350,7 @@ window.addEventListener('pointerup',endScrub);
 window.addEventListener('pointercancel',endScrub);
 drawControls();requestAnimationFrame(tick);
 apply(false);select(true);
+setTimeout(()=>{if(!autoOpened&&!userInteracted&&inView&&!hostPaused&&phase==='file'&&!reduced()){autoOpened=true;toggle();}},950);
 
 // WEB_CLONE_HOST_ADAPTER_START
 let hostPaused=false, resumePlayback=false;
