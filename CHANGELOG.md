@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.1.0] - 2026-12-31
+
+### Added
+- Added the F-key file structure / layer inspector backed by shared `motion-inspector` to browse compositions, elements, images, textures, materials and components by category
+
+### Changed
+- Updated shared MotionCore snapshot (shell, layout, UI, interactions and layer inspector modules) so toolbar exclusivity, background controls and performance panels stay aligned with the player family
+- Replaced Windows icon font glyphs with inline SVG icons
+
+### Documentation & CI
+- Unified plugin navigation links across READMEs and landing pages, added stable in-panel scrolling for long usage tabs, and provisioned FFmpeg in CI for showcase video validation
+
+# Changelog
+
 ## [1.0.0] - 2026-12-30
 
 ### Added
