@@ -7,7 +7,9 @@ for(const movie of document.querySelectorAll('video[data-movie]')){
   return response.blob();
  }).then(blob=>{
   const url=URL.createObjectURL(blob);
+  movie.preload='auto';
   movie.src=url;
+  movie.load();
   window.addEventListener('pagehide',event=>{
    if(!event.persisted)URL.revokeObjectURL(url);
   });
